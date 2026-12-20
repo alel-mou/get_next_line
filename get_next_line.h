@@ -6,7 +6,7 @@
 /*   By: alel-mou <alel-mou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 15:00:12 by alel-mou          #+#    #+#             */
-/*   Updated: 2026/12/20 14:45:59 by alel-mou         ###   ########.fr       */
+/*   Updated: 2026/12/20 17:01:12 by alel-mou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@
 
 # include <unistd.h>
 # include <stdlib.h>
+# include <limits.h>
 
 typedef enum e_bool
 {

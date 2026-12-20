@@ -6,21 +6,18 @@
 /*   By: alel-mou <alel-mou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 10:55:36 by alel-mou          #+#    #+#             */
-/*   Updated: 2026/12/20 16:42:54 by alel-mou         ###   ########.fr       */
+/*   Updated: 2026/12/20 17:13:32 by alel-mou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
-#include <stdio.h>
-#include <limits.h>
-#include <fcntl.h>
 
 int	ft_strlen(char *s)
 {
-	if (!s)
-		return (-1);
 	int	len;
 
+	if (!s)
+		return (-1);
 	len = 0;
 	while (s[len])
 		len++;
@@ -43,7 +40,7 @@ int	ft_chrpos(char *str, char c)
 	return (INT_MIN);
 }
 
-char	*ft_slice(char *s, int	start, int	end)
+char	*ft_slice(char *s, int start, int end)
 {
 	char	*result;
 	int		i;
@@ -55,7 +52,7 @@ char	*ft_slice(char *s, int	start, int	end)
 		start = 0;
 		end = -1;
 	}
-	else if (end < start || end == INT_MAX)
+	else if (end < start || end >= ft_strlen(s))
 		end = ft_strlen(s) - 1;
 	result = malloc(end - start + 2);
 	if (!result)
@@ -92,34 +89,10 @@ char	*ft_readtobuffer(int fd, char **rem, t_bool *eof)
 		return (NULL);
 	result = ft_slice(buffer, 0, ft_chrpos(buffer, '\n'));
 	free(buffer);
-	if (!result || !*rem)
+	if (!result)
+	{
+		free(*rem);
 		return (NULL);
+	}
 	return (result);
 }
-
-int	main()
-{
-	static char	*rem = "";
-	t_bool	eof;
-	int	fd = open("file.txt", O_RDONLY);
-	if (fd < 0)
-	{
-		printf("Program terminates with error\n");
-		return (-1);
-	}
-	char	*buffer1 = ft_readtobuffer(fd, &rem, &eof);
-	printf("buffer : %s\n", buffer1);
-	printf("remainder : %s\n", rem);
-	printf("used : %d\n", eof);
-	free(buffer1);
-	free(rem);
-	char	*buffer2 = ft_readtobuffer(fd, &rem, &eof);
-	printf("buffer : %s\n", buffer2);
-	printf("remainder : %s\n", rem);
-	printf("used : %d\n", eof);
-	free(rem);
-	
-	free(buffer2);
-	return (0);
-}
-
