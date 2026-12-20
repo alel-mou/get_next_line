@@ -6,7 +6,7 @@
 /*   By: alel-mou <alel-mou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 15:00:12 by alel-mou          #+#    #+#             */
-/*   Updated: 2026/12/20 10:52:27 by alel-mou         ###   ########.fr       */
+/*   Updated: 2026/12/20 14:45:59 by alel-mou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,9 +20,15 @@
 # include <unistd.h>
 # include <stdlib.h>
 
+typedef enum e_bool
+{
+	FALSE,
+	TRUE
+}		t_bool;
+
 int		ft_strlen(char *s);
 int		ft_chrpos(char *str, char c);
 char	*ft_slice(char *s, int start, int end);
-char	*ft_fill(char *s);
+char	*ft_readtobuffer(int fd, char **rem, t_bool *eof);
 
 #endif
