@@ -6,7 +6,7 @@
 /*   By: alel-mou <alel-mou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 15:00:12 by alel-mou          #+#    #+#             */
-/*   Updated: 2026/12/21 15:54:06 by alel-mou         ###   ########.fr       */
+/*   Updated: 2026/12/21 17:04:22 by alel-mou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,7 @@ int		ft_chrpos(char *str, char c);
 char	*ft_slice(char *s, int start, int end);
 char	*ft_slicef(char *s, int start, int end);
 char	*ft_strjoin(char *s1, char *s2);
-char	*get_next_line(int fd);
 int		read_into_buffer(char **buffer, int fd);
+char	*get_next_line(int fd);
+
 #endif

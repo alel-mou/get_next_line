@@ -6,7 +6,7 @@
 /*   By: alel-mou <alel-mou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 10:55:36 by alel-mou          #+#    #+#             */
-/*   Updated: 2026/12/21 16:01:47 by alel-mou         ###   ########.fr       */
+/*   Updated: 2026/12/21 17:17:40 by alel-mou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ int	ft_chrpos(char *str, char c)
 	int	i;
 
 	if (!str)
-		return (-1);
+		return (INT_MIN);
 	i = 0;
 	while (str[i])
 	{
@@ -76,9 +76,10 @@ char	*ft_slicef(char *s, int start, int end)
 	char	*result;
 
 	result = ft_slice(s, start, end);
+	if (s)
+		free(s);
 	if (!result)
 		return (NULL);
-	free(s);
 	return (result);
 }
 
