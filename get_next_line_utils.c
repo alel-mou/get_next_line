@@ -6,18 +6,21 @@
 /*   By: alel-mou <alel-mou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 10:55:36 by alel-mou          #+#    #+#             */
-/*   Updated: 2026/12/20 17:13:32 by alel-mou         ###   ########.fr       */
+/*   Updated: 2026/12/21 16:01:47 by alel-mou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
+#include <stdio.h>
+#include <fcntl.h>
+#include <string.h>
 
 int	ft_strlen(char *s)
 {
 	int	len;
 
 	if (!s)
-		return (-1);
+		return (0);
 	len = 0;
 	while (s[len])
 		len++;
@@ -68,31 +71,37 @@ char	*ft_slice(char *s, int start, int end)
 	return (result);
 }
 
-char	*ft_readtobuffer(int fd, char **rem, t_bool *eof)
+char	*ft_slicef(char *s, int start, int end)
 {
-	char	*buffer;
 	char	*result;
-	int		bytes;
 
-	*eof = FALSE;
-	buffer = malloc((size_t)BUFFER_SIZE + 1);
-	if (!buffer)
-		return (NULL);
-	bytes = read(fd, buffer, BUFFER_SIZE);
-	if (bytes < 0)
-		return (NULL);
-	if (bytes < BUFFER_SIZE)
-		*eof = TRUE;
-	buffer[bytes] = '\0';
-	*rem = ft_slice(buffer, ft_chrpos(buffer, '\n') + 1, INT_MAX);
-	if (!*rem)
-		return (NULL);
-	result = ft_slice(buffer, 0, ft_chrpos(buffer, '\n'));
-	free(buffer);
+	result = ft_slice(s, start, end);
 	if (!result)
-	{
-		free(*rem);
 		return (NULL);
+	free(s);
+	return (result);
+}
+
+char	*ft_strjoin(char *s1, char *s2)
+{
+	char	*result;
+	int		i;
+	int		k;
+
+	result = malloc(ft_strlen(s1) + ft_strlen(s2) + 1);
+	if (!result)
+		return (NULL);
+	k = 0;
+	i = 0;
+	if (s1)
+	{
+		while (s1[i])
+			result[k++] = s1[i++];
+		free(s1);
 	}
+	i = 0;
+	while (s2[i])
+		result[k++] = s2[i++];
+	result[k] = '\0';
 	return (result);
 }
