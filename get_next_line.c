@@ -6,7 +6,7 @@
 /*   By: alel-mou <alel-mou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 10:55:40 by alel-mou          #+#    #+#             */
-/*   Updated: 2026/12/21 18:34:41 by alel-mou         ###   ########.fr       */
+/*   Updated: 2026/12/21 18:39:09 by alel-mou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 #include <stdio.h>
 #include <fcntl.h>
 
-int		read_into_buffer(char **buffer, int fd)
+int	read_into_buffer(char **buffer, int fd)
 {
 	int	bytes;
 
@@ -60,25 +60,4 @@ char	*get_next_line(int fd)
 		return (NULL);
 	}
 	return (line);
-}
-
-int	main()
-{
-	int	fd = open("file.txt", O_RDONLY);
-	if (fd < 0)
-	{
-		printf("program terminates with an open file error !!\n");
-		return (-1);
-	}
-	char	*line = get_next_line(fd);
-	printf("%s\n", line);
-	line = get_next_line(fd);
-	printf("%s\n", line);
-	line = get_next_line(fd);
-	printf("%s\n", line);
-	line = get_next_line(fd);
-	printf("%s\n", line);
-	line = get_next_line(fd);
-	printf("%s\n", line);
-	return (0);
 }
