@@ -109,7 +109,11 @@ This approach avoids reading the entire file before returning its first line. Re
 
 Using dynamically allocated strings makes the logic straightforward, but repeated concatenation and newline searches traverse increasingly long strings. For a long line of length `L` and a fixed small buffer size, this can result in quadratic time complexity, `O(L²)`, in the worst case. Slicing the remainder also requires copying its contents. Peak auxiliary memory usage for a call is linear in the amount of accumulated data plus the read buffer, rather than in the size of the entire file (unless that file consists of one long line).
 
-The supplied mandatory implementation keeps a single reading state, so calls should not be interleaved across different file descriptors. Independent state for multiple descriptors is a requirement of the bonus part, which is not included in the supplied implementation.
+## Bonus — reading from multiple file descriptors
+
+The bonus version uses a single static variable, `static char *rem[1024];`. Each file descriptor acts as an array index. After returning a line, the function saves any characters it read past the newline in `rem[fd]`. The array persists between calls, so each descriptor keeps its own remainder. This implementation accepts descriptor numbers from `0` through `1023`.
+
+For example, suppose a read on descriptor `3` gets `Hello\nWo`. The function returns `Hello\n` and saves `Wo` in `rem[3]`. A call on descriptor `4` uses `rem[4]`. When the caller asks for the next line on descriptor `3`, the function starts with the saved `Wo` and reads `rld\n` to complete `World\n`.
 
 ## Resources
 
