@@ -6,14 +6,11 @@
 /*   By: alel-mou <alel-mou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 10:55:36 by alel-mou          #+#    #+#             */
-/*   Updated: 2026/12/21 17:17:40 by alel-mou         ###   ########.fr       */
+/*   Updated: 2026/12/22 09:06:35 by alel-mou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
-#include <stdio.h>
-#include <fcntl.h>
-#include <string.h>
 
 int	ft_strlen(char *s)
 {
@@ -91,7 +88,11 @@ char	*ft_strjoin(char *s1, char *s2)
 
 	result = malloc(ft_strlen(s1) + ft_strlen(s2) + 1);
 	if (!result)
+	{
+		free(s1);
+		free(s2);
 		return (NULL);
+	}
 	k = 0;
 	i = 0;
 	if (s1)
@@ -103,6 +104,7 @@ char	*ft_strjoin(char *s1, char *s2)
 	i = 0;
 	while (s2[i])
 		result[k++] = s2[i++];
+	free(s2);
 	result[k] = '\0';
 	return (result);
 }
