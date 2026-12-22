@@ -6,7 +6,7 @@
 /*   By: alel-mou <alel-mou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 10:55:40 by alel-mou          #+#    #+#             */
-/*   Updated: 2026/12/22 09:34:09 by alel-mou         ###   ########.fr       */
+/*   Updated: 2026/12/22 10:58:52 by alel-mou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ char	*read_next_line(int fd)
 
 	line = NULL;
 	bytes = 1;
-	while ((!rem || ft_chrpos(rem, '\n') < 0) && bytes > 0)
+	while (ft_chrpos(rem, '\n') < 0 && bytes > 0)
 	{
 		bytes = read_into_buffer(&line, fd);
 		if (bytes < 0)
