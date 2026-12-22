@@ -6,7 +6,7 @@
 /*   By: alel-mou <alel-mou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 10:55:36 by alel-mou          #+#    #+#             */
-/*   Updated: 2026/12/22 09:06:35 by alel-mou         ###   ########.fr       */
+/*   Updated: 2026/12/22 11:47:46 by alel-mou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,7 +86,7 @@ char	*ft_strjoin(char *s1, char *s2)
 	int		i;
 	int		k;
 
-	result = malloc(ft_strlen(s1) + ft_strlen(s2) + 1);
+	result = malloc((size_t)ft_strlen(s1) + ft_strlen(s2) + 1);
 	if (!result)
 	{
 		free(s1);
