@@ -128,4 +128,4 @@ For example, suppose a read on descriptor `3` gets `Hello\nWo`. The function ret
 
 ### AI usage
 
-AI was used as a learning and debugging aid to understand the behavior of `read()`, file descriptors and file offsets, static variables, buffer management, end-of-file handling, dynamic allocation and memory errors. It was also consulted about error handling for invalid or closed file descriptors and the behavior of `BUFFER_SIZE`.
+AI was used as a learning and debugging aid to understand the behavior of `read()` and `open()`, file descriptors and file offsets, static variables, buffer management, end-of-file handling, dynamic allocation and memory errors. 
